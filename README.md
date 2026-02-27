@@ -2,22 +2,23 @@
 
 ## Purpose
 
-This repository provides interoperability test scenarios for systems that use the Object Management Group (OMG) Data Distribution Service (DDS).
+This repository provides application interoperability scenarios for systems that use the Object Management Group (OMG) Data Distribution Service (DDS).
 
-Many domain standards and application-layer specifications define:
+An increasing number of domain and application-layer standards and data models are being built on top of DDS. In general, these standards define:
 
-* A set of DDS Topics
-* The associated data types
-* The required Quality of Service (QoS) settings for DataWriters and DataReaders
-* Expected communication behavior between publishers and subscribers
+* A set of data types and interfaces
+* A set of DDS Topics that use those types
+* A set of Request/Reply or RPC interfaces that use those types
+* The Quality of Service (QoS) settings for DataWriters and DataReaders of those Topics
+* Expected communication behavior between publishers and subscribers, requesters and repliers, or RPC clients and servers
 
-The goal of this repository is to validate that independent implementations of those specifications interoperate correctly when built on different DDS vendor products.
+The goal of this repository is to validate that independent implementations of those specifications interoperate correctly when built using different DDS vendor products.
 
 These tests focus on **interoperability at the application level**, not on DDS specification conformance itself. They verify that applications using the same domain specification — but potentially different DDS implementations — can:
 
 * Discover each other
 * Match endpoints correctly
-* Exchange data successfully
+* Exchange data and invoke services successfully
 * Preserve the semantic expectations of the specification (topics, types, and QoS behavior)
 
 ---
@@ -26,33 +27,26 @@ These tests focus on **interoperability at the application level**, not on DDS s
 
 This repository is intended for:
 
-* Standards organizations defining DDS-based specifications
-* Vendors implementing those specifications
+* Standards organizations defining DDS-based standards
+* Vendors implementing those standards
 * Integrators validating multi-vendor deployments
 * Conformance and interoperability test events
 
-It is not:
-
-* A DDS middleware implementation
-* A vendor benchmark suite
-* A replacement for DDS conformance testing
-
-Instead, it validates **correct use of DDS as required by higher-level specifications**.
+This is not a test of a specific DDS specification. Rather, it tests the DDS features (often spanning multiple DDS-related specifications) that are required by a higher-level application scenario or domain specification.
 
 ---
 
 ## Repository Organization
 
-The repository contains subdirectories for each specification that defines DDS-based communication.
+The repository contains subdirectories for each application-layer standard that uses DDS-based communication.
 
 ```
-standards/
-  <specification-1>/
-  <specification-2>/
-  <specification-3>/
+  <app_standard-1>/
+  <app_standard-2>/
+  <app_standard-3>/
 ```
 
-Each specification directory contains one or more interoperability scenarios derived from that specification.
+Each application-layer standard directory contains one or more interoperability scenarios derived from that specification.
 
 A scenario typically includes:
 
@@ -64,60 +58,29 @@ A scenario typically includes:
 The internal structure of each specification directory may differ, because:
 
 * Some specifications define types using OMG IDL
-* Others may define types via XML, XSD, or other mechanisms
-* Some rely on static type generation, others on dynamic type discovery
+* Others may define types via XML, JSON, or other mechanisms
+* Some rely on static type generation, while others use dynamic type discovery
 * The testing mechanism may vary depending on the specification’s requirements
 
 What is common across all specifications is the objective:
-
-> Validate that applications built according to the same specification interoperate correctly across different DDS vendor implementations.
+to validate that applications built according to the same specification interoperate correctly when built using different DDS implementations.
 
 ---
 
 ## Interoperability Model
-
 Each scenario generally exercises the following pattern:
 
-1. A publishing application creates DataWriters for the Topics defined by the specification, using the required data types and QoS.
-2. A subscribing application creates matching DataReaders using the required types and QoS.
+1. A producing application creates DataWriters for the Topics, Requesters, or RPC Clients, using the specified data types and QoS.
+2. A consuming application creates matching DataReaders, Repliers, or Servers using the required types and QoS.
 3. The test verifies that:
 
    * Endpoint matching occurs as expected
    * Data is successfully delivered
+   * Request/Reply and RPC services are successfully invoked and replied to
    * Data contents are correct
    * Required QoS behavior is observed
 
-The DDS vendors used by the publisher and subscriber may differ. Successful completion demonstrates interoperability at the specification level.
-
----
-
-## Vendor Neutrality
-
-This repository is vendor-neutral. Scenarios are defined in terms of:
-
-* Topics
-* Types
-* QoS requirements
-* Observable communication behavior
-
-They do not depend on vendor-specific extensions or tooling.
-
-Multiple DDS implementations may be used to execute the same scenario.
-
----
-
-## Contribution Model
-
-New specifications or scenarios may be added under the appropriate `standards/` subdirectory.
-
-Each contribution should clearly identify:
-
-* The specification name and version
-* The scenario being tested
-* The expected interoperability behavior
-
-Detailed internal structure may vary by specification, but the overall objective remains consistent:
-**repeatable, vendor-neutral interoperability validation.**
+The DDS implementation used by the producing and consuming applications may differ. Successful completion demonstrates interoperability at the specification level.
 
 ---
 
@@ -129,6 +92,6 @@ By maintaining a shared, public set of interoperability scenarios:
 * Vendors can verify compatibility with other DDS implementations.
 * System integrators gain confidence in multi-vendor deployments.
 
-This repository serves as a practical validation layer between domain specifications and DDS middleware implementations.
+This repository can serve as a practical validation layer between domain specifications and DDS middleware implementations.
 
 ---
