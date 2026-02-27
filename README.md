@@ -21,8 +21,6 @@ These tests focus on **interoperability at the application level**, not on DDS s
 * Exchange data and invoke services successfully
 * Preserve the semantic expectations of the specification (topics, types, and QoS behavior)
 
----
-
 ## Scope
 
 This repository is intended for:
@@ -33,8 +31,6 @@ This repository is intended for:
 * Conformance and interoperability test events
 
 This is not a test of a specific DDS specification. Rather, it tests the DDS features (often spanning multiple DDS-related specifications) that are required by a higher-level application scenario or domain specification.
-
----
 
 ## Repository Organization
 
@@ -65,8 +61,6 @@ The internal structure of each specification directory may differ, because:
 What is common across all specifications is the objective:
 to validate that applications built according to the same specification interoperate correctly when built using different DDS implementations.
 
----
-
 ## Interoperability Model
 Each scenario generally exercises the following pattern:
 
@@ -82,16 +76,10 @@ Each scenario generally exercises the following pattern:
 
 The DDS implementation used by the producing and consuming applications may differ. Successful completion demonstrates interoperability at the specification level.
 
----
-
 ## Intended Outcome
 
-By maintaining a shared, public set of interoperability scenarios:
+This repository can serve as a practical validation layer between domain specifications and DDS middleware implementations:
 
 * Standards bodies can validate that their DDS usage is well-defined and interoperable.
 * Vendors can verify compatibility with other DDS implementations.
 * System integrators gain confidence in multi-vendor deployments.
-
-This repository can serve as a practical validation layer between domain specifications and DDS middleware implementations.
-
----
